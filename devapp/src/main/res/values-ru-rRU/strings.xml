@@ -92,9 +92,9 @@
     <string name="detail_token_overrides_value">%1$d светлый · %2$d темный</string>
     <string name="detail_schema">Схема</string>
     <string name="detail_schema_v2">v2 · переопределение токенов</string>
-    <string name="detail_schema_tokens">v1 · token engine</string>
-    <string name="detail_schema_legacy">v1 · legacy mapping</string>
-    <string name="detail_pitch_black_containers">Pitch black containers</string>
+    <string name="detail_schema_tokens">v1 · механизм токенов</string>
+    <string name="detail_schema_legacy">v1 · сопоставление унаследованных приложений</string>
+    <string name="detail_pitch_black_containers">Совершенно чёрные контейнеры</string>
     <string name="detail_pitch_black">Глубокий черный</string>
     <string name="detail_tint_text">Текст с оттенком</string>
     <string name="detail_accurate_shades">Точные оттенки</string>
@@ -123,7 +123,7 @@
     <string name="edit_details">Редактировать сведения</string>
     <string name="theme_name">Имя</string>
     <string name="theme_description">Описание</string>
-    <string name="theme_author">Author (empty for anonymous)</string>
+    <string name="theme_author">Автор (оставить пустим для анонимности)</string>
     <string name="save">Сохранить</string>
     <string name="edited">Отредактировано</string>
     <string name="action_loading">Обработка…</string>
