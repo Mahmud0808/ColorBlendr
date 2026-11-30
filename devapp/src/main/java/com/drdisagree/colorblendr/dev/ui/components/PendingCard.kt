@@ -52,7 +52,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import java.text.DateFormat
 import java.util.Date
 
-import com.drdisagree.colorblendr.dev.utils.MatchResult
+import com.drdisagree.colorblendr.dev.data.models.MatchResult
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

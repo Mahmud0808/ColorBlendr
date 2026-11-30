@@ -1,134 +1,252 @@
 <resources>
-    <string name="app_name">ColorBlendr Dev</string>
-    <string name="moderation_console">Community moderation console</string>
-    <string name="admin_key">Admin key</string>
-    <string name="reveal_key">Reveal key</string>
-    <string name="hide_key">Hide key</string>
-    <string name="unlock">Unlock</string>
-    <string name="pending">Pending</string>
-    <string name="blocked">Blocked</string>
-    <string name="refresh">Refresh</string>
-    <string name="logout">Forget key</string>
-    <string name="approve">Approve</string>
-    <string name="reject">Reject</string>
-    <string name="block">Block</string>
-    <string name="block_uploader">Block uploader</string>
-    <string name="block_reason">Reason</string>
-    <string name="unblock">Unblock</string>
-    <string name="anonymous">Anonymous</string>
-    <string name="submission_meta">%1$s · %2$s</string>
-    <string name="char_counter">%1$d / %2$d</string>
-    <string name="empty_pending_subtitle">New submissions will show up here.</string>
-    <string name="no_pending">Queue is empty</string>
-    <string name="no_blocked">No blocked uploaders</string>
-    <string name="search_hint">Search here…</string>
-    <string name="clear_search">Clear search</string>
-    <string name="sort_by">Sort by</string>
-    <string name="sort_newest">Newest first</string>
-    <string name="sort_oldest">Oldest first</string>
-    <string name="error_unauthorized">Unauthorized, admin key rejected</string>
-    <string name="error_locked_out">Locked out after failed attempts, try again within an hour</string>
-    <string name="error_github">GitHub error, PR could not be created</string>
-    <string name="error_network">Network error %1$s</string>
-    <string name="error_generic">Error %1$d: %2$s</string>
-    <string name="error_unknown">unknown</string>
-    <string name="theme_approved">Approved, PR opened</string>
-    <string name="theme_rejected">Submission rejected</string>
-    <string name="uploader_blocked">Uploader blocked</string>
-    <string name="uploader_unblocked">Uploader unblocked</string>
-    <string name="colorblendr_not_installed">ColorBlendr is not installed</string>
-    <string name="settings">Settings</string>
-    <string name="back">Back</string>
-    <string name="notify_daily">Pending reminder</string>
-    <string name="notify_daily_desc">Notify me at a set interval if submissions are waiting for review.</string>
-    <string name="notify_blocked_desc">Notifications are blocked. Tap the switch to grant permission.</string>
-    <string name="notify_interval">Reminder interval</string>
-    <plurals name="notify_every_hours">
+    <string name="app_name" translatable="false">ColorBlendr Dev</string>
+    <string name="moderation_console" translatable="false">Community moderation console</string>
+    <string name="admin_key" translatable="false">Admin key</string>
+    <string name="reveal_key" translatable="false">Reveal key</string>
+    <string name="hide_key" translatable="false">Hide key</string>
+    <string name="unlock" translatable="false">Unlock</string>
+    <string name="pending" translatable="false">Pending</string>
+    <string name="blocked" translatable="false">Blocked</string>
+    <string name="refresh" translatable="false">Refresh</string>
+    <string name="logout" translatable="false">Forget key</string>
+    <string name="approve" translatable="false">Approve</string>
+    <string name="reject" translatable="false">Reject</string>
+    <string name="block" translatable="false">Block</string>
+    <string name="block_uploader" translatable="false">Block uploader</string>
+    <string name="block_reason" translatable="false">Reason</string>
+    <string name="unblock" translatable="false">Unblock</string>
+    <string name="anonymous" translatable="false">Anonymous</string>
+    <string name="submission_meta" translatable="false">%1$s · %2$s</string>
+    <string name="char_counter" translatable="false">%1$d / %2$d</string>
+    <string name="empty_pending_subtitle" translatable="false">New submissions will show up here.</string>
+    <string name="no_pending" translatable="false">Queue is empty</string>
+    <string name="no_blocked" translatable="false">No blocked uploaders</string>
+    <string name="search_hint" translatable="false">Search here…</string>
+    <string name="clear_search" translatable="false">Clear search</string>
+    <string name="sort_by" translatable="false">Sort by</string>
+    <string name="sort_newest" translatable="false">Newest first</string>
+    <string name="sort_oldest" translatable="false">Oldest first</string>
+    <string name="error_unauthorized" translatable="false">Unauthorized, admin key rejected</string>
+    <string name="error_locked_out" translatable="false">Locked out after failed attempts, try again within an hour</string>
+    <string name="error_github" translatable="false">GitHub error, PR could not be created</string>
+    <string name="error_network" translatable="false">Network error %1$s</string>
+    <string name="error_generic" translatable="false">Error %1$d: %2$s</string>
+    <string name="error_unknown" translatable="false">unknown</string>
+    <string name="theme_approved" translatable="false">Approved, PR opened</string>
+    <string name="theme_rejected" translatable="false">Submission rejected</string>
+    <string name="uploader_blocked" translatable="false">Uploader blocked</string>
+    <string name="uploader_unblocked" translatable="false">Uploader unblocked</string>
+    <string name="colorblendr_not_installed" translatable="false">ColorBlendr is not installed</string>
+    <string name="settings" translatable="false">Settings</string>
+    <string name="back" translatable="false">Back</string>
+    <string name="notify_daily" translatable="false">Pending reminder</string>
+    <string name="notify_daily_desc" translatable="false">Notify me at a set interval if submissions are waiting for review.</string>
+    <string name="notify_blocked_desc" translatable="false">Notifications are blocked. Tap the switch to grant permission.</string>
+    <string name="notify_interval" translatable="false">Reminder interval</string>
+    <plurals name="notify_every_hours" translatable="false">
         <item quantity="one">Every %d hour</item>
         <item quantity="other">Every %d hours</item>
     </plurals>
-    <plurals name="notify_every_days">
+    <plurals name="notify_every_days" translatable="false">
         <item quantity="one">Every day</item>
         <item quantity="other">Every %d days</item>
     </plurals>
-    <string name="cancel">Cancel</string>
-    <string name="notify_channel_name">Pending submissions</string>
-    <string name="notify_channel_desc">Daily reminder about themes awaiting review.</string>
-    <string name="notify_title">Themes awaiting review</string>
-    <plurals name="notify_body">
+    <string name="cancel" translatable="false">Cancel</string>
+    <string name="notify_channel_name" translatable="false">Pending submissions</string>
+    <string name="notify_channel_desc" translatable="false">Daily reminder about themes awaiting review.</string>
+    <string name="notify_title" translatable="false">Themes awaiting review</string>
+    <plurals name="notify_body" translatable="false">
         <item quantity="one">%d submission is waiting for review</item>
         <item quantity="other">%d submissions are waiting for review</item>
     </plurals>
-    <string name="last_checked">Last background check</string>
-    <string name="last_checked_never">Never</string>
-    <string name="undo">Undo</string>
-    <string name="preview">Preview</string>
-    <string name="submission">Submission</string>
-    <string name="detail_id">ID</string>
-    <string name="detail_seed">Seed</string>
-    <string name="detail_secondary">Secondary</string>
-    <string name="detail_tertiary">Tertiary</string>
-    <string name="detail_style">Style</string>
-    <string name="detail_spec">Color spec</string>
-    <string name="detail_spec_2021">2021</string>
-    <string name="detail_spec_2025">2025</string>
-    <string name="detail_spec_2026">2026</string>
-    <string name="detail_spec_generic">v%1$d</string>
-    <string name="detail_accent_sat">Accent saturation</string>
-    <string name="detail_bg_sat">Background saturation</string>
-    <string name="detail_bg_light">Background lightness</string>
-    <string name="detail_accent_sat_light">Accent saturation (light)</string>
-    <string name="detail_bg_sat_light">Background saturation (light)</string>
-    <string name="detail_bg_light_light">Background lightness (light)</string>
-    <string name="detail_overrides">Color overrides</string>
-    <string name="detail_token_overrides">Token overrides</string>
-    <string name="detail_token_overrides_value">%1$d light · %2$d dark</string>
-    <string name="detail_schema">Schema</string>
-    <string name="detail_schema_v2">v2 · token overrides</string>
-    <string name="detail_schema_tokens">v1 · token engine</string>
-    <string name="detail_schema_legacy">v1 · legacy mapping</string>
-    <string name="detail_pitch_black_containers">Pitch black containers</string>
-    <string name="detail_pitch_black">Pitch black</string>
-    <string name="detail_tint_text">Tinted text</string>
-    <string name="detail_accurate_shades">Accurate shades</string>
-    <string name="detail_mode_specific">Mode-specific</string>
-    <string name="error_preview_signature">Signature mismatch with ColorBlendr, reinstall a matching build</string>
-    <string name="error_preview_no_activity">ColorBlendr could not open the preview</string>
-    <string name="error_preview_generic">Could not open preview</string>
-    <string name="selected_count">%1$d selected</string>
-    <string name="clear_selection">Clear selection</string>
-    <string name="bulk_approved">Approved %1$d</string>
-    <string name="bulk_rejected">Rejected %1$d</string>
-    <string name="bulk_blocked">Blocked %1$d</string>
-    <string name="bulk_failed">, %1$d failed</string>
-    <string name="no_pending_desc">New submissions will show up here.</string>
-    <string name="no_blocked_desc">Uploaders you block will appear here.</string>
-    <string name="confirm_approve_title">Approve theme?</string>
-    <string name="confirm_approve_message">Opens a pull request and removes it from the queue.</string>
-    <string name="confirm_reject_title">Reject theme?</string>
-    <string name="confirm_reject_message">Permanently removes this submission from the queue.</string>
-    <string name="confirm_approve_all_title">Approve %1$d themes?</string>
-    <string name="confirm_reject_all_title">Reject %1$d themes?</string>
-    <string name="search_action">Search</string>
-    <string name="hide_search">Hide search</string>
-    <string name="sign_out">Sign out</string>
-    <string name="sign_out_desc">Forget the admin key on this device.</string>
-    <string name="edit_details">Edit details</string>
-    <string name="theme_name">Name</string>
-    <string name="theme_description">Description</string>
-    <string name="theme_author">Author (empty for anonymous)</string>
-    <string name="save">Save</string>
-    <string name="edited">Edited</string>
-    <string name="action_loading">Processing…</string>
-    <string name="approving_theme">Approving theme…</string>
-    <string name="rejecting_theme">Rejecting theme…</string>
-    <string name="blocking_uploader">Blocking uploader…</string>
-    <string name="unblocking_uploader">Unblocking uploader…</string>
-    <string name="duplicate_warning">Matches %1$d%% of %2$s by %3$s</string>
-    <string name="duplicate_warning_exact">Duplicate of %1$s by %2$s (100%% match)</string>
-    <string name="matching_theme_title">Matching Theme Details</string>
-    <string name="source_published">Published Theme</string>
-    <string name="source_pending">Pending Submission</string>
-    <string name="similarity_score">Similarity match: %1$d%%</string>
-    <string name="close">Close</string>
+    <string name="last_checked" translatable="false">Last background check</string>
+    <string name="last_checked_never" translatable="false">Never</string>
+    <string name="undo" translatable="false">Undo</string>
+    <string name="preview" translatable="false">Preview</string>
+    <string name="submission" translatable="false">Submission</string>
+    <string name="detail_id" translatable="false">ID</string>
+    <string name="detail_seed" translatable="false">Seed</string>
+    <string name="detail_secondary" translatable="false">Secondary</string>
+    <string name="detail_tertiary" translatable="false">Tertiary</string>
+    <string name="detail_style" translatable="false">Style</string>
+    <string name="detail_spec" translatable="false">Color spec</string>
+    <string name="detail_spec_2021" translatable="false">2021</string>
+    <string name="detail_spec_2025" translatable="false">2025</string>
+    <string name="detail_spec_2026" translatable="false">2026</string>
+    <string name="detail_spec_generic" translatable="false">v%1$d</string>
+    <string name="detail_accent_sat" translatable="false">Accent saturation</string>
+    <string name="detail_bg_sat" translatable="false">Background saturation</string>
+    <string name="detail_bg_light" translatable="false">Background lightness</string>
+    <string name="detail_accent_sat_light" translatable="false">Accent saturation (light)</string>
+    <string name="detail_bg_sat_light" translatable="false">Background saturation (light)</string>
+    <string name="detail_bg_light_light" translatable="false">Background lightness (light)</string>
+    <string name="detail_overrides" translatable="false">Color overrides</string>
+    <string name="detail_token_overrides" translatable="false">Token overrides</string>
+    <string name="detail_token_overrides_value" translatable="false">%1$d light · %2$d dark</string>
+    <string name="detail_schema" translatable="false">Schema</string>
+    <string name="detail_schema_v2" translatable="false">v2 · token overrides</string>
+    <string name="detail_schema_tokens" translatable="false">v1 · token engine</string>
+    <string name="detail_schema_legacy" translatable="false">v1 · legacy mapping</string>
+    <string name="detail_pitch_black_containers" translatable="false">Pitch black Settings app</string>
+    <string name="detail_pitch_black" translatable="false">Pitch black</string>
+    <string name="detail_tint_text" translatable="false">Tinted text</string>
+    <string name="detail_accurate_shades" translatable="false">Accurate shades</string>
+    <string name="detail_mode_specific" translatable="false">Mode-specific</string>
+    <string name="error_preview_signature" translatable="false">Signature mismatch with ColorBlendr, reinstall a matching build</string>
+    <string name="error_preview_no_activity" translatable="false">ColorBlendr could not open the preview</string>
+    <string name="error_preview_generic" translatable="false">Could not open preview</string>
+    <string name="selected_count" translatable="false">%1$d selected</string>
+    <string name="clear_selection" translatable="false">Clear selection</string>
+    <string name="bulk_approved" translatable="false">Approved %1$d</string>
+    <string name="bulk_rejected" translatable="false">Rejected %1$d</string>
+    <string name="bulk_blocked" translatable="false">Blocked %1$d</string>
+    <string name="bulk_failed" translatable="false">, %1$d failed</string>
+    <string name="no_pending_desc" translatable="false">New submissions will show up here.</string>
+    <string name="no_blocked_desc" translatable="false">Uploaders you block will appear here.</string>
+    <string name="confirm_approve_title" translatable="false">Approve theme?</string>
+    <string name="confirm_approve_message" translatable="false">Opens a pull request and removes it from the queue.</string>
+    <string name="confirm_reject_title" translatable="false">Reject theme?</string>
+    <string name="confirm_reject_message" translatable="false">Permanently removes this submission from the queue.</string>
+    <string name="confirm_approve_all_title" translatable="false">Approve %1$d themes?</string>
+    <string name="confirm_reject_all_title" translatable="false">Reject %1$d themes?</string>
+    <string name="search_action" translatable="false">Search</string>
+    <string name="hide_search" translatable="false">Hide search</string>
+    <string name="sign_out" translatable="false">Sign out</string>
+    <string name="sign_out_desc" translatable="false">Forget the admin key on this device.</string>
+    <string name="edit_details" translatable="false">Edit details</string>
+    <string name="theme_name" translatable="false">Name</string>
+    <string name="theme_description" translatable="false">Description</string>
+    <string name="theme_author" translatable="false">Author (empty for anonymous)</string>
+    <string name="save" translatable="false">Save</string>
+    <string name="edited" translatable="false">Edited</string>
+    <string name="action_loading" translatable="false">Processing…</string>
+    <string name="approving_theme" translatable="false">Approving theme…</string>
+    <string name="rejecting_theme" translatable="false">Rejecting theme…</string>
+    <string name="blocking_uploader" translatable="false">Blocking uploader…</string>
+    <string name="unblocking_uploader" translatable="false">Unblocking uploader…</string>
+    <string name="duplicate_warning" translatable="false">Matches %1$d%% of %2$s by %3$s</string>
+    <string name="duplicate_warning_exact" translatable="false">Duplicate of %1$s by %2$s (100%% match)</string>
+    <string name="matching_theme_title" translatable="false">Matching Theme Details</string>
+    <string name="source_published" translatable="false">Published Theme</string>
+    <string name="source_pending" translatable="false">Pending Submission</string>
+    <string name="similarity_score" translatable="false">Similarity match: %1$d%%</string>
+    <string name="close" translatable="false">Close</string>
+    <string name="more_options" translatable="false">More options</string>
+    <string name="copy" translatable="false">Copy</string>
+    <string name="copied" translatable="false">Copied %1$s</string>
+    <string name="copy_id" translatable="false">Copy ID</string>
+    <string name="view_payload" translatable="false">View payload JSON</string>
+    <string name="payload_title" translatable="false">Payload</string>
+    <string name="by_author" translatable="false">by %1$s</string>
+    <string name="section_similar" translatable="false">Similar themes</string>
+    <string name="section_about" translatable="false">About</string>
+    <string name="section_generation" translatable="false">Settings</string>
+    <string name="section_overrides" translatable="false">Overrides</string>
+    <string name="section_technical" translatable="false">Technical details</string>
+    <string name="accent_derived" translatable="false">From primary</string>
+    <string name="color_hex" translatable="false">HEX</string>
+    <string name="color_rgb" translatable="false">RGB</string>
+    <string name="color_hsl" translatable="false">HSL</string>
+    <string name="color_lch" translatable="false">LCh</string>
+    <string name="rgb_value" translatable="false">%1$d, %2$d, %3$d</string>
+    <string name="hsl_value" translatable="false">%1$d°, %2$d%%, %3$d%%</string>
+    <string name="lch_value" translatable="false">%1$d, %2$d, %3$d°</string>
+    <string name="color_lch_hint" translatable="false">Perceptual lightness, chroma and hue (CIE LCh). Similarity uses these values.</string>
+    <string name="checks_passed" translatable="false">No problems found</string>
+    <string name="checks_blocking" translatable="false">The app would reject this theme</string>
+    <string name="checks_warnings" translatable="false">Worth a closer look</string>
+    <string name="issue_invalid_json" translatable="false">The payload is not valid JSON</string>
+    <string name="issue_unknown_schema" translatable="false">Unknown schema version</string>
+    <string name="issue_too_large" translatable="false">The payload is larger than the app accepts</string>
+    <string name="issue_v2_keys" translatable="false">A schema v1 payload uses v2-only fields</string>
+    <string name="issue_empty_name" translatable="false">The name is empty</string>
+    <string name="issue_empty_description" translatable="false">The description is empty</string>
+    <string name="issue_unknown_style" translatable="false">Unknown style</string>
+    <string name="issue_invalid_seed" translatable="false">The primary color is missing or invalid</string>
+    <string name="issue_invalid_accent" translatable="false">The secondary or tertiary color is invalid</string>
+    <string name="issue_slider_range" translatable="false">A slider is outside 0–200</string>
+    <string name="issue_spec_range" translatable="false">Unknown color spec</string>
+    <string name="issue_override_key" translatable="false">A shade override is invalid</string>
+    <string name="issue_token_override" translatable="false">A token override is invalid</string>
+    <string name="issue_engine" translatable="false">Unknown engine version</string>
+    <string name="issue_invalid_flag" translatable="false">An option has a non-boolean value</string>
+    <string name="similar_loading" translatable="false">Comparing with other themes…</string>
+    <string name="similar_unavailable" translatable="false">Published themes couldn\'t be loaded, so only pending submissions were compared.</string>
+    <string name="similar_none" translatable="false">No similar themes</string>
+    <string name="similar_scope_note" translatable="false">Similarity compares input colors and settings, not the generated palettes.</string>
+    <string name="level_identical" translatable="false">Identical</string>
+    <string name="level_duplicate" translatable="false">Likely duplicate</string>
+    <string name="level_similar" translatable="false">Similar</string>
+    <string name="level_different" translatable="false">Different</string>
+    <string name="percent_value" translatable="false">%1$d%%</string>
+    <string name="tag_published" translatable="false">Published</string>
+    <string name="tag_pending" translatable="false">Pending</string>
+    <string name="mode_dark" translatable="false">Dark</string>
+    <string name="mode_light" translatable="false">Light</string>
+    <string name="overrides_shades" translatable="false">Shade overrides</string>
+    <string name="overrides_tokens" translatable="false">Token overrides</string>
+    <string name="token_link_alpha" translatable="false">%1$s at %2$d%%</string>
+    <string name="detail_engine" translatable="false">Engine</string>
+    <string name="detail_payload_size" translatable="false">Payload size</string>
+    <string name="bytes_value" translatable="false">%1$d bytes</string>
+    <string name="comparison_title" translatable="false">Comparison</string>
+    <string name="comparison_subtitle" translatable="false">%1$s vs %2$s</string>
+    <string name="comparison_unavailable" translatable="false">One of these themes is no longer available</string>
+    <string name="this_submission" translatable="false">This submission</string>
+    <string name="side_this" translatable="false">This</string>
+    <string name="side_match" translatable="false">Match</string>
+    <string name="similarity_colors" translatable="false">Colors</string>
+    <string name="similarity_settings" translatable="false">Settings</string>
+    <string name="insights_title" translatable="false">What stands out</string>
+    <string name="colors_title" translatable="false">Color by color</string>
+    <string name="settings_title" translatable="false">Settings</string>
+    <plurals name="settings_identical_count" translatable="false">
+        <item quantity="one">%1$d identical setting</item>
+        <item quantity="other">%1$d identical settings</item>
+    </plurals>
+    <string name="delta_e" translatable="false">ΔE %1$s</string>
+    <string name="match_identical" translatable="false">Identical</string>
+    <string name="match_imperceptible" translatable="false">Imperceptible</string>
+    <string name="match_near" translatable="false">Near match</string>
+    <string name="match_similar" translatable="false">Similar</string>
+    <string name="match_different" translatable="false">Different</string>
+    <string name="match_neutral" translatable="false">Gray vs color</string>
+    <string name="match_missing" translatable="false">Only one sets it</string>
+    <string name="not_set" translatable="false">Not set</string>
+    <string name="only_here" translatable="false">Only here</string>
+    <string name="only_in_match" translatable="false">Only in match</string>
+    <string name="preview_match" translatable="false">Preview match</string>
+    <string name="open_match" translatable="false">Open match</string>
+    <string name="color_slot_seed" translatable="false">primary</string>
+    <string name="detail_primary" translatable="false">Primary</string>
+    <string name="color_slot_secondary" translatable="false">secondary</string>
+    <string name="color_slot_tertiary" translatable="false">tertiary</string>
+    <string name="insight_identical" translatable="false">Every color and setting is *identical*.</string>
+    <string name="insight_same_seed" translatable="false">The primary colors are *practically the same*; most of the difference comes from *settings*.</string>
+    <string name="insight_settings_identical" translatable="false">*All settings match*, so the score comes down to the colors.</string>
+    <string name="insight_main_color" translatable="false">The biggest difference is the *%1$s color* (ΔE %2$s).</string>
+    <string name="insight_main_setting" translatable="false">The biggest difference is in *%1$s*.</string>
+    <string name="insight_warmer" translatable="false">This submission\'s primary color is *warmer* (hue shifted %1$d°).</string>
+    <string name="insight_cooler" translatable="false">This submission\'s primary color is *cooler* (hue shifted %1$d°).</string>
+    <string name="insight_more_vivid" translatable="false">This submission\'s primary color is *more vivid* (+%1$d chroma).</string>
+    <string name="insight_more_muted" translatable="false">This submission\'s primary color is *more muted* (−%1$d chroma).</string>
+    <string name="insight_lighter" translatable="false">This submission\'s primary color is *lighter* (+%1$d lightness).</string>
+    <string name="insight_darker" translatable="false">This submission\'s primary color is *darker* (−%1$d lightness).</string>
+    <string name="insight_neutral" translatable="false">One %1$s color is *near-gray*, so its hue isn\'t compared.</string>
+    <string name="insight_accent_added" translatable="false">This submission sets a *custom %1$s color*; the match doesn\'t.</string>
+    <string name="insight_accent_missing" translatable="false">The match sets a *custom %1$s color*; this submission doesn\'t.</string>
+    <string name="insight_style" translatable="false">*Different styles* (%1$s vs %2$s), so the generated palettes will differ even with similar colors.</string>
+    <string name="insight_overrides" translatable="false">Shade overrides: %1$d identical, *%2$d different*, %3$d only here, %4$d only in the match.</string>
+    <string name="value_on" translatable="false">On</string>
+    <string name="value_yes" translatable="false">Yes</string>
+    <string name="device" translatable="false">Device</string>
+    <string name="value_off" translatable="false">Off</string>
+    <string name="value_missing" translatable="false">—</string>
+    <string name="label_value" translatable="false">%1$s: %2$s</string>
+    <string name="label_inline" translatable="false">%1$s %2$s</string>
+    <string name="dot_join" translatable="false">%1$s · %2$s</string>
+    <string name="list_separator" translatable="false">" · "</string>
+    <string name="version_value" translatable="false">v%1$d</string>
+    <string name="state_expanded" translatable="false">Expanded</string>
+    <string name="state_collapsed" translatable="false">Collapsed</string>
 </resources>

@@ -76,6 +76,9 @@ object AdminApi {
                         val entry = array.optJSONObject(i) ?: return@mapNotNull null
                         val id = entry.optString("id").takeIf { it.isNotEmpty() }
                             ?: return@mapNotNull null
+                        val accentSaturation = entry.optInt("accentSaturation", 100)
+                        val backgroundSaturation = entry.optInt("backgroundSaturation", 100)
+                        val backgroundLightness = entry.optInt("backgroundLightness", 100)
                         ComparableTheme(
                             id = id,
                             name = entry.optString("name"),
@@ -86,13 +89,13 @@ object AdminApi {
                             tertiaryColor = entry.color("tertiaryColor"),
                             style = entry.optString("style"),
                             colorSpecVersion = entry.optInt("colorSpecVersion", 0),
-                            accentSaturation = entry.optInt("accentSaturation", 100),
-                            backgroundSaturation = entry.optInt("backgroundSaturation", 100),
-                            backgroundLightness = entry.optInt("backgroundLightness", 100),
+                            accentSaturation = accentSaturation,
+                            backgroundSaturation = backgroundSaturation,
+                            backgroundLightness = backgroundLightness,
                             modeSpecificThemes = entry.optBoolean("modeSpecificThemes", false),
-                            accentSaturationLight = entry.optInt("accentSaturationLight", 100),
-                            backgroundSaturationLight = entry.optInt("backgroundSaturationLight", 100),
-                            backgroundLightnessLight = entry.optInt("backgroundLightnessLight", 100),
+                            accentSaturationLight = entry.optInt("accentSaturationLight", accentSaturation),
+                            backgroundSaturationLight = entry.optInt("backgroundSaturationLight", backgroundSaturation),
+                            backgroundLightnessLight = entry.optInt("backgroundLightnessLight", backgroundLightness),
                             accurateShades = entry.optBoolean("accurateShades", true),
                             pitchBlack = entry.optBoolean("pitchBlack", false),
                             tintText = entry.optBoolean("tintText", true),

@@ -3,3 +3,5 @@ api_token_env: CROWDIN_PERSONAL_TOKEN
 files:
   - source: '**/src/main/res/values/strings.xml'
     translation: '**/src/main/res/values-%android_code%/%original_file_name%'
+    ignore:
+      - '/devapp/**'

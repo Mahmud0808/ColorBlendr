@@ -9,10 +9,10 @@ import com.drdisagree.colorblendr.dev.data.api.ApiResult
 import com.drdisagree.colorblendr.dev.data.config.DevPrefs
 import com.drdisagree.colorblendr.dev.data.models.BlockedEntry
 import com.drdisagree.colorblendr.dev.data.models.ComparableTheme
+import com.drdisagree.colorblendr.dev.data.models.MatchResult
 import com.drdisagree.colorblendr.dev.data.models.PendingSubmission
 import com.drdisagree.colorblendr.dev.data.models.PreviewResult
 import com.drdisagree.colorblendr.dev.data.models.StackedMessage
-import com.drdisagree.colorblendr.dev.utils.MatchResult
 import com.drdisagree.colorblendr.dev.utils.ThemeForwarder
 import com.drdisagree.colorblendr.dev.utils.ThemeMatcher
 import com.drdisagree.colorblendr.dev.utils.ThemePayloadDecoder
@@ -22,9 +22,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -56,8 +59,23 @@ class DevViewModel(application: Application) : AndroidViewModel(application) {
     private val _publishedThemes = MutableStateFlow<List<ComparableTheme>>(emptyList())
     val publishedThemes: StateFlow<List<ComparableTheme>> = _publishedThemes.asStateFlow()
 
+    private val _publishedAvailable = MutableStateFlow(true)
+    val publishedAvailable: StateFlow<Boolean> = _publishedAvailable.asStateFlow()
+
+    private val _similar = MutableStateFlow<Map<String, List<MatchResult>>?>(null)
+    val similar: StateFlow<Map<String, List<MatchResult>>?> = _similar.asStateFlow()
+
     private val _messages = MutableStateFlow(listOf<StackedMessage>())
     val messages: StateFlow<List<StackedMessage>> = _messages.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            combine(_pending, _publishedThemes) { pending, published -> pending to published }
+                .collectLatest { (pending, published) ->
+                    _similar.value = pending?.let { similarThemes(it, published) }
+                }
+        }
+    }
 
     var savedKey: String = DevPrefs.adminKey(application)
         private set
@@ -87,16 +105,25 @@ class DevViewModel(application: Application) : AndroidViewModel(application) {
                 if (fetchedPublished is ApiResult.Success) {
                     _publishedThemes.value = fetchedPublished.data
                 }
+                _publishedAvailable.value = fetchedPublished is ApiResult.Success
             }
         }
     }
 
-    fun getBestMatch(item: PendingSubmission): MatchResult? {
-        val otherPending = _pending.value.orEmpty()
-            .filterNot { it.id == item.id }
-            .map { ThemeMatcher.toComparable(it, null) }
-        val candidates = otherPending + _publishedThemes.value
-        return ThemeMatcher.findBestMatch(item, candidates)
+    fun comparable(id: String): ComparableTheme? =
+        _pending.value?.find { it.id == id }?.let { ThemeMatcher.toComparable(it, null) }
+            ?: _publishedThemes.value.find { it.id == id }
+
+    private suspend fun similarThemes(
+        pending: List<PendingSubmission>,
+        published: List<ComparableTheme>
+    ): Map<String, List<MatchResult>> = withContext(Dispatchers.Default) {
+        val comparables = pending.map { ThemeMatcher.toComparable(it, null) }
+        val candidates = comparables + published
+        comparables.associate { target ->
+            ensureActive()
+            target.id to ThemeMatcher.findMatches(target, candidates)
+        }
     }
 
     fun logout() {
@@ -107,8 +134,10 @@ class DevViewModel(application: Application) : AndroidViewModel(application) {
         _blocked.value = null
     }
 
-    fun openPreview(item: PendingSubmission) {
-        val message = when (ThemeForwarder.openPreview(getApplication(), item.payloadJson)) {
+    fun openPreview(item: PendingSubmission) = openPreview(item.payloadJson)
+
+    fun openPreview(payloadJson: String) {
+        val message = when (ThemeForwarder.openPreview(getApplication(), payloadJson)) {
             PreviewResult.SUCCESS -> null
             PreviewResult.NOT_INSTALLED -> R.string.colorblendr_not_installed
             PreviewResult.SIGNATURE_MISMATCH -> R.string.error_preview_signature

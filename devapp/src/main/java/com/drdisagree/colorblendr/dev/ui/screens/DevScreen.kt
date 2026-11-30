@@ -65,7 +65,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
@@ -77,6 +76,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.drdisagree.colorblendr.dev.R
 import com.drdisagree.colorblendr.dev.data.models.BlockedEntry
+import com.drdisagree.colorblendr.dev.data.models.MatchResult
 import com.drdisagree.colorblendr.dev.data.models.PendingSubmission
 import com.drdisagree.colorblendr.dev.ui.components.ActionLoadingDialog
 import com.drdisagree.colorblendr.dev.ui.components.BlockReasonDialog
@@ -92,8 +92,6 @@ import com.drdisagree.colorblendr.dev.ui.components.screen
 import com.drdisagree.colorblendr.dev.ui.navigation.Routes
 import com.drdisagree.colorblendr.dev.ui.theme.DevTheme
 import com.drdisagree.colorblendr.dev.ui.viewmodels.DevViewModel
-import com.drdisagree.colorblendr.dev.utils.MatchResult
-import com.drdisagree.colorblendr.dev.utils.ThemeForwarder
 
 @Composable
 fun DevScreen(openPendingTick: Int = 0) {
@@ -130,8 +128,10 @@ fun DevScreen(openPendingTick: Int = 0) {
     val pending by devViewModel.pending.collectAsState()
     val blocked by devViewModel.blocked.collectAsState()
     val messages by devViewModel.messages.collectAsState()
+    val similar by devViewModel.similar.collectAsState()
+    val publishedAvailable by devViewModel.publishedAvailable.collectAsState()
+    val publishedThemes by devViewModel.publishedThemes.collectAsState()
 
-    val context = LocalContext.current
     val navController = rememberNavController()
 
     LaunchedEffect(Unit) {
@@ -176,7 +176,7 @@ fun DevScreen(openPendingTick: Int = 0) {
                     blocked = blocked,
                     initialKey = devViewModel.savedKey,
                     openPendingTick = openPendingTick,
-                    onGetMatch = devViewModel::getBestMatch,
+                    onGetMatch = { item -> similar?.get(item.id)?.firstOrNull()?.takeIf { it.isDuplicate } },
                     onUnlock = devViewModel::refresh,
                     onRefresh = devViewModel::refresh,
                     onPreview = devViewModel::openPreview,
@@ -213,11 +213,12 @@ fun DevScreen(openPendingTick: Int = 0) {
                 } else {
                     SubmissionDetailScreen(
                         item = item,
-                        matchResult = devViewModel.getBestMatch(item),
+                        matches = similar?.get(item.id),
+                        publishedAvailable = publishedAvailable,
                         onBack = { navController.popBackStack() },
                         onPreview = { devViewModel.openPreview(item) },
-                        onPreviewPayload = { payloadJson ->
-                            ThemeForwarder.openPreview(context, payloadJson)
+                        onCompare = { match ->
+                            navController.navigate(Routes.compare(item.id, match.matchedTheme.id))
                         },
                         onApprove = {
                             devViewModel.approve(item, onSuccess = {
@@ -239,6 +240,21 @@ fun DevScreen(openPendingTick: Int = 0) {
                         }
                     )
                 }
+            }
+            screen(Routes.COMPARE) { entry ->
+                val targetId = entry.arguments?.getString(Routes.ARG_SUBMISSION_ID).orEmpty()
+                val candidateId = entry.arguments?.getString(Routes.ARG_CANDIDATE_ID).orEmpty()
+                val target = remember(pending, publishedThemes, targetId) { devViewModel.comparable(targetId) }
+                val candidate = remember(pending, publishedThemes, candidateId) { devViewModel.comparable(candidateId) }
+                ComparisonScreen(
+                    target = target,
+                    candidate = candidate,
+                    onBack = { navController.popBackStack() },
+                    onPreview = devViewModel::openPreview,
+                    onOpenCandidate = candidate
+                        ?.takeIf { !it.isPublished }
+                        ?.let { { navController.navigate(Routes.detail(it.id)) } }
+                )
             }
         }
 
