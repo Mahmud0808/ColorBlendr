@@ -271,7 +271,7 @@ ColorBlendr speaks your language because of these translators and proofreaders:
     </tr>
     <tr>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/tecxz5"><img alt="logo" style="width: 32px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16544793/medium/1bbf1b8b08de2789ac908491d41b234f.png" />
+        <a href="https://crowdin.com/profile/tecxz5"><img alt="logo" style="width: 32px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16544793/medium/3f781ad9edbadb102054bb7b62be4d82.png" />
           <br />
           <sub><b>t5 (tecxz5)</b></sub></a>
         <br />
@@ -475,7 +475,7 @@ ColorBlendr speaks your language because of these translators and proofreaders:
         <sub><b>4 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/krvstek"><img alt="logo" style="width: 32px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16861093/medium/af1ae07d901a1e7e6311eb7f1fac2b3a.png" />
+        <a href="https://crowdin.com/profile/krvstek"><img alt="logo" style="width: 32px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/16861093/medium/b22e131ed09c26bc3cd6e4816b1c06a2.png" />
           <br />
           <sub><b>krvstek</b></sub></a>
         <br />
