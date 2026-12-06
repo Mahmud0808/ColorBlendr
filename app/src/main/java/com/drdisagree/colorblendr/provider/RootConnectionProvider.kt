@@ -13,6 +13,7 @@ import com.drdisagree.colorblendr.data.common.Utilities.rootModeSelected
 import com.drdisagree.colorblendr.service.AutoStartService
 import com.drdisagree.colorblendr.service.IRootConnection
 import com.drdisagree.colorblendr.service.RootConnection
+import com.topjohnwu.superuser.Shell
 import com.topjohnwu.superuser.ipc.RootService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +32,7 @@ class RootConnectionProvider private constructor() {
         return withContext(Dispatchers.IO) {
             try {
                 if (isServiceConnected) return@withContext true
+                if (!ensureRootShell()) return@withContext false
                 val latch = mServiceConnectionTimer
                 bindServiceConnection()
                 val connected = latch.await(10, TimeUnit.SECONDS) && isServiceConnected
@@ -53,6 +55,7 @@ class RootConnectionProvider private constructor() {
     }
 
     private fun handleSuccess() {
+        failureNotified.set(false)
         CoroutineScope(Dispatchers.Main).launch {
             onSuccess?.invoke()
         }
@@ -61,7 +64,7 @@ class RootConnectionProvider private constructor() {
     private fun handleFailure() {
         CoroutineScope(Dispatchers.Main).launch {
             onFailure?.invoke() ?: run {
-                if (isRootMode() || rootModeSelected()) {
+                if ((isRootMode() || rootModeSelected()) && failureNotified.compareAndSet(false, true)) {
                     Toast.makeText(
                         appContext,
                         R.string.root_service_not_found,
@@ -84,6 +87,13 @@ class RootConnectionProvider private constructor() {
         private var mServiceConnectionTimer = CountDownLatch(1)
 
         private val binding = AtomicBoolean(false)
+
+        private val failureNotified = AtomicBoolean(false)
+
+        private fun ensureRootShell(): Boolean {
+            Shell.getCachedShell()?.takeIf { !it.isRoot }?.let { runCatching { it.close() } }
+            return runCatching { Shell.getShell().isRoot }.getOrDefault(false)
+        }
 
         private val connection = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName, binder: IBinder?) {
