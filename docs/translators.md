@@ -25,7 +25,7 @@ ColorBlendr speaks your language because of these translators and proofreaders:
           <br />
           <sub><b>Aleksandr (AY_Translator)</b></sub></a>
         <br />
-        <sub><b>2033 words</b></sub>
+        <sub><b>2239 words</b></sub>
       </td>
       <td align="center" valign="top">
         <a href="https://crowdin.com/profile/RoyaleOne"><img alt="logo" style="width: 32px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/17492162/medium/cbb8b4b4e1968135e4636b37643c27fa.png" />
@@ -380,7 +380,7 @@ ColorBlendr speaks your language because of these translators and proofreaders:
         <sub><b>46 words</b></sub>
       </td>
       <td align="center" valign="top">
-        <a href="https://crowdin.com/profile/Baturax"><img alt="logo" style="width: 32px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/15503338/medium/84e6393daad44746e6f870fd1a19bcb6.png" />
+        <a href="https://crowdin.com/profile/Baturax"><img alt="logo" style="width: 32px" src="https://crowdin-static.cf-downloads.crowdin.com/avatar/15503338/medium/ec3ad23af3079168084532555546fb8b.jpeg" />
           <br />
           <sub><b>Bai (Baturax)</b></sub></a>
         <br />
